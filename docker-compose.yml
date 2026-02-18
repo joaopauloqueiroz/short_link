@@ -1,0 +1,12 @@
+services:
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+  
+  cassandra: 
+    image: cassandra:latest
+    ports:
+      - "9042:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=shorter-link
