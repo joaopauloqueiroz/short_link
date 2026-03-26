@@ -85,6 +85,13 @@ shorter-link/
 └── go.sum
 ```
 
+## Documentation
+
+- [Architecture](docs/architecture.md) — system design, data flow, and design decisions
+- [API Reference](docs/api.md) — endpoints, request/response format, and error codes
+- [Database Schema](docs/database-schema.md) — Cassandra tables, columns, and access patterns
+- [Development Guide](docs/development.md) — local setup, project structure, and configuration
+
 ## Database Schema
 
 ### `urls`
