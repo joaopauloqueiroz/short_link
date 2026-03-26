@@ -19,7 +19,7 @@ func NewCassandra(host string, port int, keyspace string) (*Cassandra, error) {
 	session, err := cluster.CreateSession()
 
 	if err != nil {
-		return nil, fmt.Errorf("Faild to connect on cassandra database, %w", err)
+		return nil, fmt.Errorf("failed to connect to cassandra database: %w", err)
 	}
 
 	return &Cassandra{Session: session}, nil

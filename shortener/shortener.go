@@ -2,6 +2,7 @@ package shortener
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/speps/go-hashids/v2"
 )
@@ -9,8 +10,13 @@ import (
 const base62Chats = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 func NewHashID() (*hashids.HashID, error) {
+	salt := os.Getenv("HASHID_SALT")
+	if salt == "" {
+		salt = "mysecret-key-here"
+	}
+
 	hd := hashids.NewData()
-	hd.Salt = "mysecret-key-here"
+	hd.Salt = salt
 	hd.Alphabet = base62Chats
 
 	h, err := hashids.NewWithData(hd)
